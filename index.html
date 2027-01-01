@@ -140,7 +140,7 @@ nav .links a:hover{color:var(--gold)}
  <img src="media/poster.jpg" alt="Collage poster of Jamari Jones in his number 2 Lincoln uniform">
  <div>
   <h2>Player profile</h2>
-  <p>Jamari Jones is a long, rangy defensive back who can line up at cornerback or safety and contribute on offense as a receiver. As a senior at Lincoln he made 29 tackles in 10 games, above the MaxPreps national average, with a season-high 9 stops against Leon. As a junior he posted 36 tackles, 6 pass breakups and 2 forced fumbles, plus 33 catches for 314 yards.</p>
+  <p>Jamari Jones is a long, rangy defensive back who can line up at cornerback or safety and contribute on offense as a receiver. As a senior at Lincoln he made 31 tackles with 6 pass breakups, 2 tackles for loss and 2 forced fumbles, including a season-high 9 stops against Leon. He backs it up in the weight room with a 34-inch vertical, a 205-pound bench and a 375-pound squat. As a junior he posted 36 tackles, 6 pass breakups and 2 forced fumbles, plus 33 catches for 314 yards.</p>
   <p>He competes year-round as a two-sport varsity athlete, and was named captain of the basketball team for his senior year. He balances that schedule with a 3.9 GPA.</p>
   <p>Off the field, he is the oldest of six, a big brother to two younger brothers and three younger sisters, and he carries that same responsibility into every locker room. Coaches can expect a coachable, steady competitor who shows up prepared and represents his program the right way.</p>
   <div class="kv">
@@ -172,6 +172,8 @@ nav .links a:hover{color:var(--gold)}
 .bar{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.bar:last-child{border:0}
 .bar b{grid-row:span 2;font-size:14px}.bar div{height:12px;display:flex;align-items:center}.bar div i{height:100%;display:block}.bar div em{font-style:normal;font-size:13px;margin-left:8px;white-space:nowrap}
 @media(max-width:820px){.vs{grid-template-columns:1fr}}
+.big.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big+.big{border-top:0}
 .band{display:flex;align-items:center;gap:14px;margin:0 0 18px}.band b{background:var(--gold);color:#0b0c0b;font-family:Anton,sans-serif;font-weight:400;font-size:20px;padding:3px 12px;text-transform:uppercase}.band em{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
 .sub{font-size:14px;color:var(--mute);margin:10px 0 34px}
 .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.awards .award{margin:0}
@@ -226,11 +228,15 @@ nav .links a:hover{color:var(--gold)}
  <h2>Stats</h2>
  <div class="band"><b>2026 senior season · Lincoln</b><em></em></div>
  <div class="big" id="sen"></div>
- <p class="sub">Defense, 10 games played. Also forced 1 fumble and recovered 1 fumble.</p>
+ <div class="big" id="sen2"></div>
+ <p class="sub">Defense, 10 games played.</p>
  <div class="vs">
   <div class="hi"><small>Season high</small><strong>9</strong><span>tackles vs. Leon, Oct. 16, plus a forced fumble and a fumble recovery in the same game</span></div>
   <div class="cmp"><div class="key"><i class="j"></i>Jamari <i class="n"></i>National average (MaxPreps)</div><div id="bars"></div></div>
  </div>
+ <div class="band"><b>2026 senior · strength and explosiveness</b><em></em></div>
+ <div class="big three" id="str"></div>
+ <p class="sub">Senior-year testing numbers.</p>
  <div class="band"><b>2025 junior season · defense</b><em></em></div>
  <div class="big" id="def"></div>
  <p class="sub">9 games played. Also recorded 2 tackles for loss.</p>
@@ -342,7 +348,7 @@ jr.innerHTML=[['j1','Day one','A basketball with “Captain” under it, years b
 const js=d=>jr.scrollBy({left:d*(jr.firstElementChild.offsetWidth+18),behavior:'smooth'});
 document.getElementById('jprev').onclick=()=>js(-1);document.getElementById('jnext').onclick=()=>js(1);
 jr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')js(1);if(e.key==='ArrowLeft')js(-1)});}
-document.getElementById('cardgrid').innerHTML=['2026 senior season, 29 tackles in 10 games','Season high, 9 tackles against Leon','Measurables, 6 foot 3, 180 pounds','Number 2, Lincoln Trojans','Classroom, 3.9 GPA and 1160 SAT','Recruiting, 5 college offers','Basketball team captain','Coaches Award 2025-26'].map((t,i)=>`<img src="media/card${i+1}.png" alt="Jamari Jones trading card: ${t}" loading="lazy">`).join('');
+document.getElementById('cardgrid').innerHTML=['2026 senior season, 31 tackles and 6 pass breakups','Season high, 9 tackles against Leon','Measurables, 6 foot 3, 180 pounds','Number 2, Lincoln Trojans','Classroom, 3.9 GPA and 1160 SAT','Recruiting, 5 college offers','Basketball team captain','Coaches Award 2025-26'].map((t,i)=>`<img src="media/card${i+1}.png" alt="Jamari Jones trading card: ${t}" loading="lazy">`).join('');
 document.getElementById('strip').innerHTML=Array.from({length:13},(_,i)=>`<img src="media/ph${i+1}.jpg" alt="Jamari Jones game photo ${i+1}" loading="lazy">`).join('');
 const clips=[1,2,3,4,5].map(n=>({src:`media/clip${n}.mp4`,poster:`media/poster${n}.jpg`,cap:`Play ${n}`}));
 const el=document.getElementById('clips');
@@ -354,8 +360,10 @@ el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);
 
 const box=(id,items)=>document.getElementById(id).innerHTML=items.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
 document.getElementById('offerlist').innerHTML=[['Navy','FBS · American'],['Appalachian State','FBS · Sun Belt'],['Jackson State','FCS · SWAC'],['Alabama State','FCS · SWAC'],['UNC Pembroke','Division II']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-box('sen',[[29,'Total tackles'],[14,'Solo tackles'],[15,'Assisted tackles'],['2.9','Tackles per game']]);
-document.getElementById('bars').innerHTML=[['Total tackles',29,20],['Solo tackles',14,12],['Tackles/game',2.9,2.5],['Games played',10,6]].map(([l,j,n])=>{const m=Math.max(j,n);return `<div class="bar"><b>${l}</b><div><i class="j" style="width:${j/m*80}%"></i><em>${j}</em></div><div><i class="n" style="width:${n/m*80}%"></i><em>${n}</em></div></div>`}).join('');
+box('sen',[[31,'Total tackles'],[6,'Pass breakups'],[2,'Tackles for loss'],['3.1','Tackles per game']]);
+box('sen2',[[2,'Forced fumbles'],[1,'Fumble recovery'],[9,'Season-high tackles'],[10,'Games played']]);
+box('str',[['34"','Vertical jump'],[205,'Bench press (lbs)'],[375,'Squat (lbs)']]);
+document.getElementById('bars').innerHTML=[['Total tackles',31,20],['Tackles/game',3.1,2.5],['Games played',10,6]].map(([l,j,n])=>{const m=Math.max(j,n);return `<div class="bar"><b>${l}</b><div><i class="j" style="width:${j/m*80}%"></i><em>${j}</em></div><div><i class="n" style="width:${n/m*80}%"></i><em>${n}</em></div></div>`}).join('');
 box('def',[[36,'Total tackles'],[29,'Solo tackles'],[6,'Pass breakups'],[2,'Forced fumbles']]);
 box('off',[[33,'Receptions'],[314,'Receiving yards'],['9.5','Yards per catch'],[1,'Touchdown']]);
 
