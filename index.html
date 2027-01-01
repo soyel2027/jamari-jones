@@ -206,6 +206,7 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
 .offers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .offers div{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c2) 45%,transparent);background:linear-gradient(160deg,var(--c1) 35%,#050505);padding:26px 16px 20px;text-align:center}
 .offers div::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c2)}
+.offers img{width:min(112px,70%);aspect-ratio:1;display:block;margin:4px auto 16px;border-radius:18px;box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 0 2px var(--c2)}
 .offers i{display:block;font-style:normal;font-family:Anton,sans-serif;font-size:clamp(22px,2.4vw,32px);line-height:1;text-transform:uppercase;color:var(--c2);opacity:.95;margin-bottom:10px}
 .offers b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.1;text-transform:uppercase}
 .offers span{display:block;margin-top:8px;color:var(--c2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
@@ -382,7 +383,7 @@ document.getElementById('next').onclick=()=>step(1);
 el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 const box=(id,items)=>document.getElementById(id).innerHTML=items.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
-document.getElementById('offerlist').innerHTML=[['Navy','Midshipmen','FBS · American','#0b1f4b','#c5a44e'],['Appalachian State','Mountaineers','FBS · Sun Belt','#111111','#ffcc00'],['Jackson State','Tigers','FCS · SWAC','#0b2a6f','#e8e8e8'],['Alabama State','Hornets','FCS · SWAC','#111111','#c99700'],['UNC Pembroke','Braves','Division II','#111111','#d4a72c']].map(([n,m,l,c1,c2])=>`<div style="--c1:${c1};--c2:${c2}"><i>${m}</i><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('offerlist').innerHTML=[['Navy','Midshipmen','FBS · American','#0b1f4b','#c5a44e','navy'],['Appalachian State','Mountaineers','FBS · Sun Belt','#111111','#ffcc00','appstate'],['Jackson State','Tigers','FCS · SWAC','#0b2a6f','#e8e8e8','jsu'],['Alabama State','Hornets','FCS · SWAC','#111111','#c99700','asu'],['UNC Pembroke','Braves','Division II','#111111','#d4a72c','uncp']].map(([n,m,l,c1,c2,g])=>`<div style="--c1:${c1};--c2:${c2}"><img src="media/logo_${g}.png" alt="${n} ${m} logo" loading="lazy"><i>${m}</i><b>${n}</b><span>${l}</span></div>`).join('');
 box('sen',[[31,'Total tackles'],[6,'Pass breakups'],[2,'Tackles for loss'],['3.1','Tackles per game']]);
 box('sen2',[[2,'Forced fumbles'],[1,'Fumble recovery'],[9,'Season-high tackles'],[10,'Games played']]);
 box('str',[['34"','Vertical jump'],[205,'Bench press (lbs)'],[375,'Squat (lbs)']]);
