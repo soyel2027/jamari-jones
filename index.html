@@ -97,12 +97,12 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
   <div class="crest"><img src="media/trojan.png" alt="Lincoln Trojans logo"><div class="plus" aria-hidden="true">+ + + +</div></div>
   <h1><i>Jamari</i><span>Jones</span></h1>
   <div class="label"><b>Cornerback / Safety</b><span>Lincoln · Class of 2027</span><em></em></div>
-  <p class="tag">Class of 2027 cornerback and two-sport varsity athlete from Tallahassee, Florida. 6'3" with length, a 3.9 GPA, and the basketball team captain in his senior year.</p>
+  <p class="tag">Class of 2027 cornerback and two-sport varsity athlete from Tallahassee, Florida. 6'3" with length, a 3.9 weighted GPA, dual enrolled in college courses, and the basketball team captain in his senior year.</p>
   <div class="facts">
    <div><small>Position</small><strong>CB / FS</strong></div>
    <div><small>Height</small><strong>6'3"</strong></div>
    <div><small>Weight</small><strong>180</strong></div>
-   <div><small>GPA</small><strong>3.9</strong></div>
+   <div><small>GPA (weighted)</small><strong>3.9</strong></div>
   </div>
   <div class="cta"><a class="btn" href="#film">Watch film</a><a class="btn alt" href="#contact">Contact</a></div>
  </div>
@@ -153,7 +153,7 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
  <div>
   <h2>Player profile</h2>
   <p>Jamari Jones is a long, rangy defensive back who can line up at cornerback or safety and contribute on offense as a receiver. As a senior at Lincoln he made 31 tackles with 6 pass breakups, 2 tackles for loss and 2 forced fumbles, including a season-high 9 stops against Leon. He backs it up in the weight room with a 34-inch vertical, a 205-pound bench and a 375-pound squat. As a junior he posted 36 tackles, 6 pass breakups and 2 forced fumbles, plus 33 catches for 314 yards.</p>
-  <p>He competes year-round as a two-sport varsity athlete, and was named captain of the basketball team for his senior year. He balances that schedule with a 3.9 GPA.</p>
+  <p>He competes year-round as a two-sport varsity athlete, and was named captain of the basketball team for his senior year. He balances that schedule with a 3.9 weighted GPA while dual enrolled in college courses.</p>
   <p>Off the field, he is the oldest of six, a big brother to two younger brothers and three younger sisters, and he carries that same responsibility into every locker room. Coaches can expect a coachable, steady competitor who shows up prepared and represents his program the right way.</p>
   <div class="kv">
    <div><span>Class</span><b>2027</b></div>
@@ -271,17 +271,18 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
 </div></section>
 
 <style>
-.acad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.acad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .acad div{border-top:1px solid var(--gold);background:linear-gradient(180deg,rgba(23,74,48,.4),transparent);padding:22px}
 .acad strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:64px;line-height:1.05;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
 .acad span{color:var(--mute)}
-@media(max-width:820px){.acad{grid-template-columns:1fr}}
+@media(max-width:820px){.acad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="academics" style="background:var(--bg2)"><div class="wrap">
  <h2>Academics</h2>
  <div class="acad">
-  <div><strong>3.9</strong><span>Cumulative GPA</span></div>
+  <div><strong>3.9</strong><span>Weighted GPA</span></div>
   <div><strong>1160</strong><span>SAT</span></div>
+  <div><strong>Dual</strong><span>Enrolled in college courses</span></div>
   <div><strong>2027</strong><span>Graduation year</span></div>
  </div>
  <p style="margin-top:22px;max-width:62ch;color:var(--mute)">Official transcripts and test scores are available on request through his school counselor.</p>
@@ -372,7 +373,7 @@ jr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')js(1);if(e.key==='Arro
 {const nav=document.querySelector('nav'),mb=document.getElementById('menu');
 mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));}
-document.getElementById('cardgrid').innerHTML=['2026 senior season, 31 tackles and 6 pass breakups','Season high, 9 tackles against Leon','Measurables, 6 foot 3, 180 pounds','Number 2, Lincoln Trojans','Classroom, 3.9 GPA and 1160 SAT','Recruiting, 5 college offers','Basketball team captain','Coaches Award 2025-26'].map((t,i)=>`<img src="media/card${i+1}.png" alt="Jamari Jones trading card: ${t}" loading="lazy">`).join('');
+document.getElementById('cardgrid').innerHTML=['2026 senior season, 31 tackles and 6 pass breakups','Season high, 9 tackles against Leon','Measurables, 6 foot 3, 180 pounds','Number 2, Lincoln Trojans','Classroom, 3.9 weighted GPA','Recruiting, 5 college offers','Basketball team captain','Coaches Award 2025-26'].map((t,i)=>`<img src="media/card${i+1}.png" alt="Jamari Jones trading card: ${t}" loading="lazy">`).join('');
 document.getElementById('strip').innerHTML=Array.from({length:13},(_,i)=>`<img src="media/ph${i+1}.jpg" alt="Jamari Jones game photo ${i+1}" loading="lazy">`).join('');
 const clips=[1,2,3,4,5].map(n=>({src:`media/clip${n}.mp4`,poster:`media/poster${n}.jpg`,cap:`Play ${n}`}));
 const el=document.getElementById('clips');
