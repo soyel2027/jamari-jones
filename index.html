@@ -204,10 +204,11 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
 </style>
 <style>
 .offers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.offers div{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(23,74,48,.45),transparent);padding:26px 16px 20px;text-align:center}
-.offers div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--metal)}
+.offers div{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c2) 45%,transparent);background:linear-gradient(160deg,var(--c1) 35%,#050505);padding:26px 16px 20px;text-align:center}
+.offers div::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c2)}
+.offers i{display:block;font-style:normal;font-family:Anton,sans-serif;font-size:clamp(22px,2.4vw,32px);line-height:1;text-transform:uppercase;color:var(--c2);opacity:.95;margin-bottom:10px}
 .offers b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.1;text-transform:uppercase}
-.offers span{display:block;margin-top:8px;color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.offers span{display:block;margin-top:8px;color:var(--c2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="ticks"></div>
@@ -341,6 +342,13 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
 .card small{color:var(--gold);font-weight:700;font-size:14px}
 .card b{display:block;font-size:19px;margin:4px 0}
 .card a{display:block;color:var(--ink);overflow-wrap:anywhere;padding:3px 0}
+.card.me{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:20px 24px;border:2px solid var(--gold);background:radial-gradient(ellipse at 15% 50%,rgba(216,178,78,.28),transparent 60%),linear-gradient(120deg,#123a27,#0b0c0b 75%)}
+.card.me img{height:190px;width:auto;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.card.me small{display:inline-block;background:var(--gold);color:#0b0c0b;padding:3px 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.card.me b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.05;margin:10px 0 4px;text-transform:uppercase;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.me p{margin:0 0 14px;color:var(--mute)}
+.card.me .pill{display:inline-flex;align-items:center;min-height:44px;margin:0 10px 10px 0;padding:0 16px;border:1px solid var(--gold);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none}
+@media(max-width:560px){.card.me{grid-template-columns:1fr;text-align:center}.card.me img{margin:0 auto;height:160px}.card.me .pill{margin:0 0 10px;width:100%;justify-content:center}}
 @media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cgrid{grid-template-columns:1fr}}
 footer{padding:34px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
@@ -374,7 +382,7 @@ document.getElementById('next').onclick=()=>step(1);
 el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 const box=(id,items)=>document.getElementById(id).innerHTML=items.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
-document.getElementById('offerlist').innerHTML=[['Navy','FBS · American'],['Appalachian State','FBS · Sun Belt'],['Jackson State','FCS · SWAC'],['Alabama State','FCS · SWAC'],['UNC Pembroke','Division II']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('offerlist').innerHTML=[['Navy','Midshipmen','FBS · American','#0b1f4b','#c5a44e'],['Appalachian State','Mountaineers','FBS · Sun Belt','#111111','#ffcc00'],['Jackson State','Tigers','FCS · SWAC','#0b2a6f','#e8e8e8'],['Alabama State','Hornets','FCS · SWAC','#111111','#c99700'],['UNC Pembroke','Braves','Division II','#111111','#d4a72c']].map(([n,m,l,c1,c2])=>`<div style="--c1:${c1};--c2:${c2}"><i>${m}</i><b>${n}</b><span>${l}</span></div>`).join('');
 box('sen',[[31,'Total tackles'],[6,'Pass breakups'],[2,'Tackles for loss'],['3.1','Tackles per game']]);
 box('sen2',[[2,'Forced fumbles'],[1,'Fumble recovery'],[9,'Season-high tackles'],[10,'Games played']]);
 box('str',[['34"','Vertical jump'],[205,'Bench press (lbs)'],[375,'Squat (lbs)']]);
@@ -390,7 +398,9 @@ const people=[
  ['Club coach','Jacorey Dixon',['850-938-7174','tel:8509387174']],
  ['Representation','Elite Life Consulting',['imelite.co','https://imelite.co/'],['@elitelifeconsulting','https://instagram.com/elitelifeconsulting']]
 ];
-document.getElementById('contacts').innerHTML=people.map(([r,n,...ls])=>`<div class="card"><small>${r}</small><b>${n}</b>${ls.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</div>`).join('');
+document.getElementById('contacts').innerHTML=people.map(([r,n,...ls],i)=>i===0
+ ?`<div class="card me"><img src="media/player_cut.png" alt="Jamari Jones in his Lincoln number 2 uniform"><div><small>The player</small><b>${n}</b><p>CB / FS · #2 · Lincoln · Class of 2027</p>${ls.map(([t,h])=>`<a class="pill" href="${h}">${t}</a>`).join('')}</div></div>`
+ :`<div class="card"><small>${r}</small><b>${n}</b>${ls.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</div>`).join('');
 }
 </script>
 </body>
