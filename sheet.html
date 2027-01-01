@@ -50,6 +50,35 @@ ul{padding-left:.16in}li{margin-bottom:2px}
 .me .k{color:#d8b24e}
 .foot{position:absolute;left:0;right:0;bottom:0;height:.42in;background:#0b0c0b;color:#d8b24e;display:flex;align-items:center;justify-content:space-between;padding:0 .4in;font-weight:700;font-size:9.5pt}
 .gs{display:grid;grid-template-columns:1fr 1fr;gap:1px .15in;font-size:9pt}.gs b{display:inline-block;width:.34in;color:#123a27}.gs span{color:#777;font-size:8pt}
+@media screen and (max-width:860px){
+ body{font-size:15px;line-height:1.45;padding-bottom:0}
+ .fit{width:auto;margin:0;box-shadow:none}
+ .page{width:auto;height:auto;overflow:visible}
+ .top{height:auto;display:grid;grid-template-columns:1fr;gap:14px;padding:22px 18px 22px;text-align:left}
+ .top .photo{display:none}
+ .top h1{font-size:54px}
+ .tag{font-size:16px}
+ .sub{font-size:15px}
+ .goal{font-size:16px}
+ .side{display:flex;align-items:center;gap:12px;text-align:left;padding:0}
+ .side img{width:84px;margin:0;border-width:3px}
+ .side small{font-size:13px;margin:0}
+ .facts{grid-template-columns:repeat(4,1fr)}
+ .facts div{border-bottom:1px solid #e3ddcc;padding:10px 10px}
+ .facts small,.k{font-size:11px}
+ .facts strong{font-size:20px}
+ main{grid-template-columns:1fr;gap:0;padding:18px 18px 0}
+ h2{font-size:19px}
+ section{margin-bottom:22px}
+ .nums strong{font-size:26px}.nums span{font-size:10.5px}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .offers{grid-template-columns:repeat(3,1fr)}
+ .offers img{width:54px;height:54px}.offers b{font-size:13px}.offers span{font-size:11px}
+ .gs{grid-template-columns:1fr;font-size:15px;gap:6px}.gs b{width:46px}.gs span{font-size:13px}
+ .ct{grid-template-columns:1fr;font-size:15px;gap:12px}
+ .foot{position:static;height:auto;flex-direction:column;gap:4px;padding:16px 18px;text-align:center;font-size:12px}
+ p,li{overflow-wrap:anywhere}
+}
 </style></head><body>
 <div class="bar"><a href="index.html">&larr; Back to full profile</a><button class="on" onclick="window.print()">Print or save as PDF</button><a href="media/Jamari-Jones-Recruiting-Sheet.pdf" download>Download PDF</a></div>
 <div class="fit" id="fit"><div class="page">
@@ -118,9 +147,4 @@ ul{padding-left:.16in}li{margin-bottom:2px}
 </main>
 <div class="foot"><span>JAMARI JONES · CB / FS · CLASS OF 2027</span><span>soyel2027.github.io/jamari-jones</span></div>
 </div></div>
-<script>
-function fit(){const f=document.getElementById('fit'),w=816,a=Math.min(1,(innerWidth-16)/w);f.style.zoom=a<1?a:''}
-addEventListener('resize',fit);fit();
-addEventListener('beforeprint',()=>document.getElementById('fit').style.zoom='');addEventListener('afterprint',fit);
-</script>
 </body></html>
