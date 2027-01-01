@@ -50,7 +50,7 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
 }
 </style>
 <nav><div class="wrap"><img src="media/trojan.png" alt="Lincoln Trojans logo"><b>Jamari Jones</b><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks"><i></i>Menu</button><div class="links" id="navlinks">
-<a href="#quick">Quick view</a><a href="#film">Film</a><a href="#offers">Offers</a><a href="#profile">Profile</a><a href="#stats">Stats</a><a href="#academics">Academics</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="#photos">Gallery</a>
+<a href="#quick">Quick view</a><a href="#film">Film</a><a href="#offers">Offers</a><a href="#schedule">Schedule</a><a href="#profile">Profile</a><a href="#stats">Stats</a><a href="#academics">Academics</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="#photos">Gallery</a>
 </div></div></nav>
 
 <style>
@@ -141,6 +141,7 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
   <div><small>Offers</small><strong>5</strong></div>
   <div><small>School</small><strong>Lincoln</strong><span>Tallahassee, FL</span></div>
  </div>
+ <p class="goal" id="nextgame" hidden></p>
  <p class="goal"><b>What he's looking for:</b> a program that will make him a better person, not just a better player.</p>
  <div class="qb">
   <a class="on" href="#film">Watch film</a>
@@ -196,6 +197,29 @@ nav .menu i{display:block;width:16px;height:2px;background:var(--gold);box-shado
  <div class="band"><b>5 offers</b><em></em></div>
  <div class="offers" id="offerlist"></div>
  <p class="sub">As listed on his <a href="https://247sports.com/player/jamari-jones-46164038/">247Sports profile</a>.</p>
+</div></section>
+
+<style>
+.sch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g{display:grid;grid-template-columns:100px 30px 1fr auto;align-items:center;gap:12px;background:#0d1511;border:1px solid var(--line);border-left:4px solid var(--line);padding:12px 16px;border-radius:4px}
+.g.home{border-left-color:var(--gold)}
+.g .d{font-family:Anton,sans-serif;font-size:24px;line-height:1}
+.g .d small{display:block;white-space:nowrap;font-family:Barlow,sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.g .ha{font-weight:700;color:var(--gold);text-transform:uppercase;font-size:13px}
+.g .o{font-size:18px;font-weight:600}
+.g .t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.g.next{background:linear-gradient(90deg,#174a30,#0d1511);border-color:var(--gold)}
+.g.next .t{background:var(--gold);color:#0b0c0b;border-color:transparent}
+.g.past{opacity:.38}
+@media(max-width:820px){.sch{grid-template-columns:1fr}}
+@media(max-width:480px){.g{grid-template-columns:96px 26px 1fr;gap:8px;padding:10px 12px}.g .o{font-size:16px}.g .t{display:none}.g.next .t{display:block;grid-column:3;justify-self:start;margin-top:-4px}}
+</style>
+<div class="ticks"></div>
+<section id="schedule" style="border:0"><div class="wrap">
+ <h2>Come see him play</h2>
+ <div class="band"><b>2026–27 basketball · Robert F. Munroe · remaining games</b><em></em></div>
+ <div class="sch" id="games"></div>
+ <p class="sub">Gold edge = home game. "Streamed" means the school's schedule lists a live stream. * as marked on the team schedule. Times are Eastern.</p>
 </div></section>
 
 <style>
@@ -421,6 +445,12 @@ jr.innerHTML=[['j1','Day one','A basketball with “Captain” under it, years b
 const js=d=>jr.scrollBy({left:d*(jr.firstElementChild.offsetWidth+18),behavior:'smooth'});
 document.getElementById('jprev').onclick=()=>js(-1);document.getElementById('jnext').onclick=()=>js(1);
 jr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')js(1);if(e.key==='ArrowLeft')js(-1)});}
+{const G=[['2027-01-05','7:00 PM','@','Godby',1],['2027-01-07','7:30 PM','vs','Franklin County*',1],['2027-01-09','7:30 PM','@','Crossroad Academy*',0],['2027-01-12','7:30 PM','vs','St. John Paul II',1],['2027-01-14','7:30 PM','vs','Godby',1],['2027-01-15','7:30 PM','@','Gadsden County',1],['2027-01-19','7:30 PM','@','Hamilton County',0],['2027-01-21','7:00 PM','@','Marianna',0],['2027-01-23','7:30 PM','vs','Gadsden County',1],['2027-01-26','7:00 PM','@','St. John Paul II',1]];
+const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let nx=-1;
+document.getElementById('games').innerHTML=G.map(([d,t,ha,o,s],i)=>{const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd),past=dt<today;if(!past&&nx<0)nx=i;
+return `<div class="g${ha=='vs'?' home':''}${past?' past':''}${nx==i?' next':''}"><div class="d">${m}/${dd}<small>${W[dt.getDay()]} · ${t}</small></div><div class="ha">${ha}</div><div class="o">${o}</div><div class="t">${past?'Played':nx==i?'Next game':s?'Streamed':(ha=='vs'?'Home':'Away')}</div></div>`}).join('');
+if(nx>=0){const [d,t,ha,o]=G[nx],[y,m,dd]=d.split('-').map(Number),e=document.getElementById('nextgame');e.innerHTML=`<b>Next basketball game:</b> ${W[new Date(y,m-1,dd).getDay()]} ${m}/${dd}, ${t}, ${ha} ${o}. <a href="#schedule">Full schedule</a>`;e.hidden=false}
+else document.getElementById('schedule').previousElementSibling.remove(),document.getElementById('schedule').remove();}
 {const fab=document.getElementById('fab'),vis=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));fab.classList.toggle('show',!vis.has('top')&&!vis.has('contact'))},{threshold:0});
 document.querySelector('header.hero').id='top';['top','contact'].forEach(i=>io.observe(document.getElementById(i)));}
